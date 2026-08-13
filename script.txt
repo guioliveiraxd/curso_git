@@ -1,0 +1,198 @@
+Configs:
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"
+
+git config --list
+Mostra as configurações do Git.
+
+
+CRIAR / BAIXAR REPOSITORIO
+
+git init
+Inicia um repositorio Git na pasta atual.
+
+git clone URL
+Baixa um repositorio do GitHub para o computador.
+
+
+VERIFICAR SITUACAO
+
+git status
+Mostra arquivos modificados, adicionados ou excluidos.
+
+git log
+Mostra o historico de commits.
+
+git log --oneline
+Mostra o historico de forma resumida.
+
+
+ADICIONAR ALTERACOES
+
+git add arquivo.c
+Adiciona um arquivo especifico.
+
+git add .
+Adiciona arquivos modificados e novos.
+
+git add -A
+Adiciona todas as alteracoes, incluindo arquivos excluidos.
+
+
+COMMIT
+
+git commit -m "Mensagem"
+Cria um commit com uma mensagem.
+
+git commit -am "Mensagem"
+Adiciona arquivos modificados e faz commit.
+(Nao inclui arquivos novos que ainda nao foram rastreados.)
+
+
+ENVIAR PARA O GITHUB
+
+git push
+Envia os commits locais para o GitHub.
+
+git push origin main
+Envia a branch main para o GitHub.
+
+
+BAIXAR ALTERACOES
+
+git pull
+Baixa e integra as alteracoes do GitHub.
+
+git fetch
+Baixa informacoes do repositorio remoto sem alterar seus arquivos locais.
+
+
+BRANCH
+
+git branch
+Mostra as branches existentes.
+
+git branch nome
+Cria uma nova branch.
+
+git switch nome
+Troca para outra branch.
+
+git switch -c nome
+Cria e troca para uma nova branch.
+
+git branch -d nome
+Exclui uma branch.
+
+
+DESFAZER ALTERACOES
+
+git restore arquivo.c
+Desfaz alteracoes locais de um arquivo.
+
+git restore --staged arquivo.c
+Remove o arquivo do staging, sem apagar suas alteracoes.
+
+git reset --soft HEAD~1
+Desfaz o ultimo commit mantendo as alteracoes.
+
+git reset --hard HEAD~1
+Desfaz o ultimo commit e apaga as alteracoes.
+CUIDADO!
+
+
+REMOTO
+
+git remote -v
+Mostra os repositorios remotos conectados.
+
+git remote add origin URL
+Adiciona um repositorio remoto.
+
+git remote set-url origin URL
+Altera a URL do repositorio remoto.
+
+
+SINCRONIZACAO
+
+git fetch origin
+Atualiza as informacoes sobre o GitHub.
+
+git status
+Verifica se existem diferencas.
+
+git pull origin main
+Baixa as alteracoes da main.
+
+git push origin main
+Envia seus commits para a main.
+
+
+EXCLUIR ARQUIVO DO GIT
+
+git rm arquivo.c
+Exclui o arquivo e registra a exclusao no Git.
+
+git add -A
+Registra exclusoes, modificacoes e arquivos novos.
+
+git commit -m "Remove arquivo"
+git push
+
+
+ERRO: index.lock
+
+Se aparecer:
+
+fatal: Unable to create '.git/index.lock'
+
+Primeiro feche o CLion ou outro processo Git.
+
+Depois entre na pasta principal do projeto:
+
+cd C:\caminho\do\projeto
+
+Remova o arquivo:
+
+Remove-Item .git\index.lock
+
+Depois:
+
+git status
+git add -A
+git commit -m "Atualizacao"
+git push
+
+
+FLUXO NORMAL DO DIA A DIA
+
+git status
+git add -A
+git commit -m "Descricao da alteracao"
+git push
+
+
+VER O QUE MUDOU
+
+git diff
+Mostra alteracoes ainda nao adicionadas.
+
+git diff --staged
+Mostra alteracoes que ja estao no staging.
+
+
+FORCAR SINCRONIZACAO
+
+git push --force
+Forca o envio para o GitHub.
+
+CUIDADO:
+Pode sobrescrever alteracoes que estao no GitHub.
+
+
+ATALHOS UTEIS
+
+git status
+git add -A
+git commit -m "Mensagem"
+git push
